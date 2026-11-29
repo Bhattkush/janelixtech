@@ -1,42 +1,40 @@
 import nodemailer from "nodemailer";
+import { contactEmail } from "../shared/site";
+import type { Inquiry } from "../shared/inquiry";
 
-export type Inquiry = {
-  name: string;
-  email: string;
-  phone?: string;
-  company?: string;
-  type: string;
-  message: string;
-};
+export class MailUnavailable extends Error {}
 
 export async function sendInquiry(inquiry: Inquiry) {
-  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    throw new Error("Email delivery is not configured yet.");
-  }
+  const { SMTP_HOST: host, SMTP_USER: user, SMTP_PASS: pass } = process.env;
+  if (!host || !user || !pass) throw new MailUnavailable();
 
+  const secure = process.env.SMTP_SECURE === "true";
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "true",
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
+    host,
+    port: Number(process.env.SMTP_PORT || (secure ? 465 : 587)),
+    secure,
+    requireTLS: !secure,
+    auth: { user, pass },
+    connectionTimeout: 6000,
+    greetingTimeout: 6000,
+    socketTimeout: 12000,
   });
 
-  await transporter.sendMail({
-    from: process.env.SMTP_FROM || process.env.SMTP_USER,
-    to: process.env.MAIL_TO || process.env.SMTP_USER,
+  const result = await transporter.sendMail({
+    from: process.env.SMTP_FROM || user,
+    to: process.env.MAIL_TO || contactEmail,
     replyTo: inquiry.email,
-    subject: `New inquiry: ${inquiry.type} from ${inquiry.name}`,
+    subject: "Janelix Tech project inquiry",
     text: [
-      `Name: ${inquiry.name}`,
-      `Email: ${inquiry.email}`,
-      `Phone: ${inquiry.phone || "Not provided"}`,
-      `Company: ${inquiry.company || "Not provided"}`,
-      `Project type: ${inquiry.type}`,
+      "Name: " + inquiry.name,
+      "Email: " + inquiry.email,
+      "Phone: " + (inquiry.phone || "Not provided"),
+      "Company: " + (inquiry.company || "Not provided"),
+      "Service: " + inquiry.type,
+      "Budget: " + (inquiry.budget || "Not provided"),
       "",
       inquiry.message,
     ].join("\n"),
   });
+  if (!result.accepted.length) throw new Error("No recipient accepted");
 }
