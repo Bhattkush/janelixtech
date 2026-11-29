@@ -18,7 +18,7 @@ const kinds = {
     all: "All Projects",
     title: "Turning Complex Ideas Into Working Products.",
     description:
-      "Explore how we’ve applied software engineering to education, healthcare and computer vision.",
+      "Explore our software work across retail printing, education, healthcare and computer vision.",
     items: projects,
   },
 };
@@ -27,6 +27,7 @@ export type CatalogKind = keyof typeof kinds;
 
 function WorkCard({ work, kind }: { work: Work; kind: CatalogKind }) {
   const product = kind === "products";
+  const tags = product ? work.features : work.stack;
   return (
     <article className="work-card">
       <a
@@ -50,14 +51,16 @@ function WorkCard({ work, kind }: { work: Work; kind: CatalogKind }) {
           <h3>{work.title}</h3>
         </div>
         <p>{work.summary}</p>
-        <ul
-          className="tags"
-          aria-label={product ? "Key features" : "Technologies"}
-        >
-          {(product ? work.features : work.stack).map(item => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        {tags.length > 0 && (
+          <ul
+            className="tags"
+            aria-label={product ? "Key features" : "Technologies"}
+          >
+            {tags.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
         {!product && (
           <p className="project-features">{work.features.join(" · ")}</p>
         )}
@@ -91,10 +94,8 @@ export function Catalog({
     filter === catalog.all
       ? catalog.items
       : catalog.items.filter(item => item.category === filter);
-  const visible =
-    !page && kind === "portfolio" && filter === catalog.all
-      ? filtered.slice(0, 3)
-      : filtered;
+  const featured = !page && kind === "portfolio" && filter === catalog.all;
+  const visible = featured ? filtered.slice(0, 4) : filtered;
   return (
     <section
       className={"section catalog " + kind + (page ? " page-section" : "")}
@@ -122,7 +123,7 @@ export function Catalog({
         <p className="sr-only" role="status">
           {visible.length} {kind === "products" ? "products" : "projects"} shown
         </p>
-        <div className="work-grid">
+        <div className={featured ? "work-grid featured-work" : "work-grid"}>
           {visible.map(work => (
             <WorkCard work={work} kind={kind} key={work.slug} />
           ))}
@@ -141,6 +142,15 @@ export function Catalog({
 }
 
 export function WorkDetail({ work, kind }: { work: Work; kind: CatalogKind }) {
+  const relatedWork =
+    kind === "portfolio"
+      ? projects
+          .filter(
+            project =>
+              project.slug !== work.slug && project.category === work.category
+          )
+          .slice(0, 3)
+      : [];
   return (
     <article className="section page-section">
       <div className="container">
@@ -197,6 +207,20 @@ export function WorkDetail({ work, kind }: { work: Work; kind: CatalogKind }) {
             <p>{work.implementation}</p>
           </section>
         </div>
+        {relatedWork.length > 0 && (
+          <section className="related-work">
+            <h2>Related work</h2>
+            <ul className="actions">
+              {relatedWork.map(project => (
+                <li key={project.slug}>
+                  <a className="text-link" href={"/portfolio/" + project.slug}>
+                    {project.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </article>
   );

@@ -7,6 +7,7 @@ import {
   CodeXml,
   Eye,
   ListChecks,
+  Printer,
   Search,
   Sparkles,
   Stethoscope,
@@ -110,6 +111,7 @@ const previewIcons = {
   clinic: CalendarDays,
   vision: Eye,
   mobile: Stethoscope,
+  print: Printer,
   workspace: AppWindow,
   document: Search,
 };
@@ -137,6 +139,12 @@ const previewViews = {
     "Search specialists",
     "Browse hospitals",
     "Explore by location",
+  ],
+  print: [
+    "Print workspace",
+    "Receive document",
+    "Prepare print job",
+    "Print document",
   ],
   workspace: ["Workspace", "Overview", "Resources", "Recent activity"],
   document: [

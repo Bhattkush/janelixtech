@@ -21,7 +21,7 @@ export const pages = {
   ],
   "/portfolio": [
     "Software Portfolio",
-    "Explore Janelix Tech projects across computer vision, education and healthcare software.",
+    "Explore Janelix Tech projects across retail printing, education, healthcare and computer vision.",
   ],
   "/contact": [
     "Contact",

@@ -3,6 +3,7 @@ export type PreviewKind =
   | "clinic"
   | "vision"
   | "mobile"
+  | "print"
   | "workspace"
   | "document";
 
@@ -72,6 +73,29 @@ export const products: Work[] = [
 ];
 
 export const projects: Work[] = [
+  {
+    slug: "printsetu",
+    title: "PrintSetu",
+    kind: "print",
+    category: "Web Applications",
+    status: "Web app",
+    attribution: "Print-shop software project",
+    summary:
+      "A web app that makes everyday document printing easier for Xerox and print shops.",
+    problem:
+      "At a busy print counter, getting each customer’s documents ready to print takes time and attention.",
+    solution:
+      "Give shop operators a straightforward online workflow for moving from a customer’s document to a print-ready job.",
+    implementation:
+      "PrintSetu focuses on the steps a shop operator works through at the counter. The interface mockup illustrates a typical print job.",
+    features: [
+      "Document printing",
+      "Print job preparation",
+      "Shop counter workflow",
+    ],
+    stack: [],
+    website: "https://printsetu.xyz/",
+  },
   {
     slug: "eye-cancer-detection",
     title: "Eye Cancer Detection",
