@@ -23,5 +23,8 @@ export const publicRoutes: Record<string, readonly [string, string]> = {
 export function getMetadata(route: string) {
   if (!Object.hasOwn(publicRoutes, route)) return undefined;
   const [title, description] = publicRoutes[route];
-  return { title: title + " | " + siteName, description };
+  return {
+    title: route === "/" ? siteName + " | " + title : title + " | " + siteName,
+    description,
+  };
 }

@@ -2,12 +2,18 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { renderToString } from "react-dom/server";
 import App from "../client/src/App";
-import { contactEmail, siteName, siteOrigin } from "../shared/site";
+import {
+  contactEmail,
+  siteAlternateName,
+  siteName,
+  siteOrigin,
+} from "../shared/site";
 import { getMetadata, publicRoutes } from "../shared/metadata";
 
 const output = join(process.cwd(), "dist", "public");
 const template = await readFile(join(output, "index.html"), "utf8");
 const origin = new URL(process.env.SITE_URL || siteOrigin).origin;
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 function escape(value: string) {
   return value
@@ -31,7 +37,7 @@ function metadata(route: string) {
     '<meta name="description" content="' + description + '" />',
     '<link rel="canonical" href="' + url + '" />',
     '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="Janelix Tech" />',
+    '<meta property="og:site_name" content="' + escape(siteName) + '" />',
     '<meta property="og:title" content="' + title + '" />',
     '<meta property="og:description" content="' + description + '" />',
     '<meta property="og:url" content="' + url + '" />',
@@ -45,19 +51,41 @@ function metadata(route: string) {
     '<meta name="twitter:image" content="' + socialImage + '" />',
   ];
   if (route === "/") {
-    const organization = {
+    const homeUrl = origin + "/";
+    const organizationId = homeUrl + "#organization";
+    const structuredData = {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      name: siteName,
-      url: origin + "/",
-      logo: origin + "/brand.svg",
-      email: contactEmail,
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": homeUrl + "#website",
+          name: siteName,
+          alternateName: siteAlternateName,
+          url: homeUrl,
+          publisher: { "@id": organizationId },
+        },
+        {
+          "@type": "Organization",
+          "@id": organizationId,
+          name: siteName,
+          url: homeUrl,
+          logo: origin + "/brand.svg",
+          email: contactEmail,
+        },
+      ],
     };
     tags.push(
       '<script type="application/ld+json">' +
-        JSON.stringify(organization).replaceAll("<", "\\u003c") +
+        JSON.stringify(structuredData).replaceAll("<", "\\u003c") +
         "</script>"
     );
+    if (googleVerification) {
+      tags.push(
+        '<meta name="google-site-verification" content="' +
+          escape(googleVerification) +
+          '" />'
+      );
+    }
   }
   return tags.join("\n    ");
 }

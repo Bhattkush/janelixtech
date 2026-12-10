@@ -41,7 +41,8 @@ Copy `.env.example` to `.env` for local use. Add the same settings as server-sid
 | `SMTP_PASS` | Newly issued SMTP password or app password |
 | `SMTP_FROM` | Optional authenticated sender address. Defaults to `SMTP_USER`. |
 | `MAIL_TO` | Optional recipient. Defaults to `janelixtech1212@gmail.com`. |
-| `SITE_URL` | Optional build-time canonical origin. Defaults to the current Vercel domain. |
+| `SITE_URL` | Optional build-time canonical origin. Defaults to `https://janelixtech-lovat.vercel.app`. |
+| `GOOGLE_SITE_VERIFICATION` | Optional build-time value from the Google Search Console HTML tag verification method. |
 
 Revoke the previous example SMTP value if it was ever active. Keep the replacement in a local environment file or the hosting dashboard.
 
@@ -54,3 +55,9 @@ Connect this project root to the existing Vercel project. `vercel.json` selects 
 For a Node.js host, run the same build and start the server with `pnpm start`. Put it behind an HTTPS proxy. The Vercel configuration applies response headers to both the static pages and API. The standalone server applies the same headers to its responses.
 
 The privacy and terms pages describe the site as implemented. Confirm the business’s policies and third-party services before publishing them.
+
+## Google Search Console
+
+Set `SITE_URL` to the public production origin. Add that URL as a URL-prefix property in Google Search Console. For HTML tag verification, set `GOOGLE_SITE_VERIFICATION` in the hosting build settings to the tag’s `content` value, then deploy and verify ownership in Search Console. Keep the value configured on future builds so verification persists.
+
+After verification, submit `/sitemap.xml` in Search Console and request indexing for the homepage through URL Inspection. The sitemap, canonical URLs, and homepage structured data use `SITE_URL`.

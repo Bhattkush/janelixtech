@@ -34,9 +34,8 @@ export function Hero() {
             <span>for Tomorrow.</span>
           </h1>
           <p className="hero-description">
-            We transform ideas into powerful software products, intelligent
-            applications, and scalable digital solutions that help businesses
-            grow.
+            Janelix Tech builds custom software, AI applications, and SaaS
+            products for businesses in India and worldwide.
           </p>
           <div className="actions">
             <a className="button button-primary" href="#products">

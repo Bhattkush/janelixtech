@@ -1,4 +1,5 @@
 export const siteName = "Janelix Tech";
+export const siteAlternateName = "Janelix";
 export const siteOrigin = "https://janelixtech-lovat.vercel.app";
 export const contactEmail = "janelixtech1212@gmail.com";
 
