@@ -41,7 +41,7 @@ Copy `.env.example` to `.env` for local use. Add the same settings as server-sid
 | `SMTP_PASS` | Newly issued SMTP password or app password |
 | `SMTP_FROM` | Optional authenticated sender address. Defaults to `SMTP_USER`. |
 | `MAIL_TO` | Optional recipient. Defaults to `janelixtech1212@gmail.com`. |
-| `SITE_URL` | Optional build-time canonical origin. Defaults to `https://janelixtech-lovat.vercel.app`. |
+| `SITE_URL` | Optional build-time canonical origin. Defaults to `https://janelixtech.vercel.app`. |
 | `GOOGLE_SITE_VERIFICATION` | Optional build-time value from the Google Search Console HTML tag verification method. |
 
 Revoke the previous example SMTP value if it was ever active. Keep the replacement in a local environment file or the hosting dashboard.

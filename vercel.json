@@ -2,8 +2,31 @@
   "framework": "vite",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist/public",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    {
+      "source": "/:page(about|services|products|portfolio|contact|privacy|terms).html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:section(products|portfolio)/:slug.html",
+      "destination": "/:section/:slug",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:page(about|services|products|portfolio|contact|privacy|terms)",
+      "destination": "/:page.html"
+    },
+    {
+      "source": "/:section(products|portfolio)/:slug([a-z0-9-]+)",
+      "destination": "/:section/:slug.html"
+    }
+  ],
   "functions": {
     "api/inquiries.ts": {
       "maxDuration": 30
