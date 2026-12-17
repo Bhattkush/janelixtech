@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { Footer, Navbar } from "./components/site/Layout";
 import { Catalog, WorkDetail } from "./components/site/Catalog";
 import { Contact } from "./components/site/Contact";
@@ -69,6 +70,7 @@ export default function App({ path }: { path: string }) {
         <Route path={path} />
       </main>
       <Footer />
+      <Analytics />
     </ThemeProvider>
   );
 }

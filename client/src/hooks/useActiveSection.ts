@@ -10,21 +10,21 @@ export function useActiveSection(ids: string[]) {
 
   useEffect(() => {
     const sections = ids
-      .map((id) => document.getElementById(id))
+      .map(id => document.getElementById(id))
       .filter((el): el is HTMLElement => !!el);
 
     if (!sections.length) return;
 
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
       { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
     );
 
-    sections.forEach((el) => io.observe(el));
+    sections.forEach(el => io.observe(el));
     return () => io.disconnect();
   }, [ids]);
 

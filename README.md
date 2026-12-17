@@ -32,16 +32,16 @@ The project previews are labeled interface mockups. Keep ownership, client or ac
 
 Copy `.env.example` to `.env` for local use. Add the same settings as server-side environment variables for each Vercel environment that should accept inquiries.
 
-| Variable | Value |
-| --- | --- |
-| `SMTP_HOST` | SMTP hostname |
-| `SMTP_PORT` | Provider port, typically 587 for STARTTLS or 465 for implicit TLS |
-| `SMTP_SECURE` | Set to `true` for implicit TLS and `false` for STARTTLS |
-| `SMTP_USER` | SMTP login |
-| `SMTP_PASS` | Newly issued SMTP password or app password |
-| `SMTP_FROM` | Optional authenticated sender address. Defaults to `SMTP_USER`. |
-| `MAIL_TO` | Optional recipient. Defaults to `janelixtech1212@gmail.com`. |
-| `SITE_URL` | Optional build-time canonical origin. Defaults to `https://janelixtech.vercel.app`. |
+| Variable                   | Value                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `SMTP_HOST`                | SMTP hostname                                                                          |
+| `SMTP_PORT`                | Provider port, typically 587 for STARTTLS or 465 for implicit TLS                      |
+| `SMTP_SECURE`              | Set to `true` for implicit TLS and `false` for STARTTLS                                |
+| `SMTP_USER`                | SMTP login                                                                             |
+| `SMTP_PASS`                | Newly issued SMTP password or app password                                             |
+| `SMTP_FROM`                | Optional authenticated sender address. Defaults to `SMTP_USER`.                        |
+| `MAIL_TO`                  | Optional recipient. Defaults to `janelixtech1212@gmail.com`.                           |
+| `SITE_URL`                 | Optional build-time canonical origin. Defaults to `https://janelixtech.vercel.app`.    |
 | `GOOGLE_SITE_VERIFICATION` | Optional build-time value from the Google Search Console HTML tag verification method. |
 
 Revoke the previous example SMTP value if it was ever active. Keep the replacement in a local environment file or the hosting dashboard.

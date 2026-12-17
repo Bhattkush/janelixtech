@@ -9,11 +9,15 @@ import { useEffect } from "react";
  */
 export function useReveal() {
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const els = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]")
+    );
 
     if (reduce) {
-      els.forEach((el) => el.classList.add("in-view"));
+      els.forEach(el => el.classList.add("in-view"));
       return;
     }
 
@@ -21,8 +25,8 @@ export function useReveal() {
     // copy or Contact form) don't have to show 12%+ of their total area to
     // trigger — a single pixel entering the viewport is enough to reveal them.
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in-view");
             io.unobserve(entry.target);
@@ -32,14 +36,14 @@ export function useReveal() {
       { threshold: 0, rootMargin: "0px 0px -5% 0px" }
     );
 
-    els.forEach((el) => io.observe(el));
+    els.forEach(el => io.observe(el));
 
     // Safety net: if something is already sitting in the viewport when this
     // mounts (e.g. a saved scroll position or a mid-page anchor link) but the
     // observer's callback doesn't run before first paint, reveal it anyway
     // shortly after mount instead of leaving it invisible.
     const fallback = window.setTimeout(() => {
-      els.forEach((el) => {
+      els.forEach(el => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           el.classList.add("in-view");

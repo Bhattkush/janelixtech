@@ -16,15 +16,17 @@ export function CountUp({ to, suffix = "", duration = 1400 }: CountUpProps) {
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     if (reduce) {
       setValue(to);
       return;
     }
 
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting && !started.current) {
             started.current = true;
             const start = performance.now();
