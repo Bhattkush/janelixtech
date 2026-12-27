@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Footer, Navbar } from "./components/site/Layout";
 import { Catalog, WorkDetail } from "./components/site/Catalog";
 import { Contact } from "./components/site/Contact";
@@ -24,9 +24,11 @@ function Route({ path }: { path: string }) {
     case "/contact":
       return <Contact page />;
     case "/privacy":
-      return <Legal privacy />;
+      return <Legal mode="privacy" />;
     case "/terms":
-      return <Legal privacy={false} />;
+      return <Legal mode="terms" />;
+    case "/security":
+      return <Legal mode="security" />;
   }
   const match = /^\/(products|portfolio)\/([^/]+)$/.exec(path);
   if (match) {
@@ -39,13 +41,41 @@ function Route({ path }: { path: string }) {
   return <NotFound />;
 }
 
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    function onScroll() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div className="scroll-progress-track" aria-hidden="true">
+      <div
+        className="scroll-progress-fill"
+        style={{ transform: `scaleX(${progress})` }}
+      />
+    </div>
+  );
+}
+
 export default function App({ path }: { path: string }) {
   useEffect(() => {
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
-    )
+    ) {
+      document
+        .querySelectorAll("[data-reveal]")
+        .forEach(element => element.classList.add("reveal-in"));
       return;
+    }
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
@@ -54,16 +84,17 @@ export default function App({ path }: { path: string }) {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
     document
       .querySelectorAll("[data-reveal]")
       .forEach(element => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [path]);
 
   return (
     <ThemeProvider defaultTheme="dark" switchable>
+      <ScrollProgress />
       <Navbar path={path} />
       <main id="main" tabIndex={-1}>
         <Route path={path} />

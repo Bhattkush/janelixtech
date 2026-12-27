@@ -75,34 +75,23 @@ export function Navbar({ path }: { path: string }) {
           className={open ? "nav-open" : ""}
           aria-label="Primary navigation"
         >
-          {navigation.map(([label, route, section]) => (
+          {navigation.map(([label, route]) => (
             <a
               key={route}
-              href={path === "/" ? "#" + section : route}
+              href={route}
               aria-current={
-                path === "/"
-                  ? active === section
-                    ? "location"
-                    : undefined
-                  : route !== "/" &&
-                      (path === route || path.startsWith(route + "/"))
-                    ? "page"
-                    : undefined
+                path === route || (route !== "/" && path.startsWith(route + "/"))
+                  ? "page"
+                  : undefined
               }
-              onClick={() => {
-                if (open && path === "/")
-                  document
-                    .getElementById(section)
-                    ?.focus({ preventScroll: true });
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
             >
               {label}
             </a>
           ))}
           <a
             className="button button-primary mobile-cta"
-            href={path === "/" ? "#contact" : "/contact"}
+            href="/contact"
             onClick={() => setOpen(false)}
           >
             Get Started
@@ -123,7 +112,7 @@ export function Navbar({ path }: { path: string }) {
           </button>
           <a
             className="button button-primary desktop-cta"
-            href={path === "/" ? "#contact" : "/contact"}
+            href="/contact"
           >
             Get Started
           </a>
@@ -191,6 +180,7 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>© 2026 Janelix Tech. All rights reserved.</span>
         <div>
+          <a href="/security">Security &amp; Compliance</a>
           <a href="/privacy">Privacy Policy</a>
           <a href="/terms">Terms &amp; Conditions</a>
         </div>

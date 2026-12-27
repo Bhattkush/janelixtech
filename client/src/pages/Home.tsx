@@ -1,11 +1,9 @@
-import { Catalog } from "../components/site/Catalog";
 import { Contact } from "../components/site/Contact";
 import {
   About,
+  EngagementModels,
   Hero,
-  Process,
-  Services,
-  TechStack,
+  SecurityTrust,
   WhyChooseUs,
 } from "../components/site/Sections";
 
@@ -14,12 +12,9 @@ export default function Home() {
     <>
       <Hero />
       <About />
-      <Services />
-      <Catalog kind="products" />
-      <Catalog kind="portfolio" />
       <WhyChooseUs />
-      <Process />
-      <TechStack />
+      <EngagementModels />
+      <SecurityTrust />
       <Contact />
     </>
   );

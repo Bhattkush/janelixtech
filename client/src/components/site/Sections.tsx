@@ -5,10 +5,13 @@ import {
   Cloud,
   CodeXml,
   Compass,
+  FileCheck2,
   GitBranch,
   Layers3,
   LifeBuoy,
+  Lock,
   Rocket,
+  ServerCog,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -67,6 +70,8 @@ export function Hero() {
     </section>
   );
 }
+
+
 
 export function About({ page = false }: { page?: boolean }) {
   return (
@@ -141,6 +146,8 @@ export function About({ page = false }: { page?: boolean }) {
   );
 }
 
+
+
 export function Services({ page = false }: { page?: boolean }) {
   return (
     <section
@@ -191,6 +198,8 @@ export function Services({ page = false }: { page?: boolean }) {
     </section>
   );
 }
+
+
 
 const differentiators = [
   [
@@ -246,6 +255,8 @@ export function WhyChooseUs() {
     </section>
   );
 }
+
+
 
 const process = [
   [
@@ -305,6 +316,8 @@ export function Process() {
   );
 }
 
+
+
 const tools = [
   [AppWindow, "Frontend", ["React", "TypeScript", "HTML", "CSS"]],
   [Smartphone, "Mobile & cross-platform", ["Mobile web", "Responsive UI"]],
@@ -346,3 +359,175 @@ export function TechStack() {
     </section>
   );
 }
+
+const securityPillars = [
+  [
+    Lock,
+    "End-to-End Encryption",
+    "All data in transit is protected via TLS 1.3 and sensitive payloads at rest are encrypted with AES-256.",
+  ],
+  [
+    ShieldCheck,
+    "Zero-Trust & RBAC",
+    "Strict role-based access controls, least-privilege service accounts, and scoped API tokens across every environment.",
+  ],
+  [
+    FileCheck2,
+    "Privacy-First Compliance",
+    "Architected for GDPR and India's DPDP Act readiness with minimal data collection and transparent retention policies.",
+  ],
+  [
+    ServerCog,
+    "Hardened Infrastructure",
+    "Automated dependency scanning, isolated runtime environments, rate-limited endpoints, and continuous uptime monitoring.",
+  ],
+  [
+    CodeXml,
+    "Secure SDLC",
+    "Peer-reviewed pull requests, static type checking, input validation with Zod, and OWASP Top 10 threat mitigation.",
+  ],
+  [
+    LifeBuoy,
+    "Incident & SLA Readiness",
+    "Documented incident response playbooks, automated backups, and clear post-launch support commitments.",
+  ],
+] as const;
+
+export function SecurityTrust() {
+  return (
+    <section className="section security-section" id="security">
+      <div className="container">
+        <SectionHeading
+          label="Enterprise Trust & Security"
+          title="Built with Security & Privacy at the Core."
+        >
+          Every product and custom platform we engineer follows strict data
+          protection, access control, and reliability standards.
+        </SectionHeading>
+        <div className="security-grid">
+          {securityPillars.map(([Icon, title, description], index) => (
+            <article
+              key={title}
+              className="security-card"
+              data-reveal=""
+              style={{ ["--reveal-delay" as string]: `${index * 70}ms` }}
+            >
+              <div className="security-icon">
+                <Icon size={22} aria-hidden="true" />
+              </div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="security-badges" data-reveal="">
+          <span className="security-badge">
+            <Lock size={14} aria-hidden="true" /> TLS 1.3 &amp; AES-256
+          </span>
+          <span className="security-badge">
+            <ShieldCheck size={14} aria-hidden="true" /> OWASP Aligned
+          </span>
+          <span className="security-badge">
+            <FileCheck2 size={14} aria-hidden="true" /> GDPR &amp; DPDP Ready
+          </span>
+          <a href="/security" className="security-badge">
+            Read Security &amp; Compliance →
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const engagementModels = [
+  {
+    badge: "Startups & Launches",
+    title: "Fixed-Scope MVP",
+    summary:
+      "Go from idea to a production-ready web, mobile, or AI product with a clear timeline and fixed budget.",
+    points: [
+      "Defined scope & milestone delivery",
+      "UI/UX design + full-stack engineering",
+      "Production deployment & handover",
+      "Post-launch warranty support",
+    ],
+    cta: "Scope Your MVP",
+    featured: false,
+  },
+  {
+    badge: "Most Popular",
+    title: "Dedicated Engineering Team",
+    summary:
+      "Embed our senior engineers, designers, and AI specialists directly into your product roadmap.",
+    points: [
+      "Weekly sprints & transparent velocity",
+      "Full-stack, mobile & AI capabilities",
+      "Direct Slack/WhatsApp & Git access",
+      "Flexible monthly scaling",
+    ],
+    cta: "Build Your Team",
+    featured: true,
+  },
+  {
+    badge: "Advisory & Audits",
+    title: "AI & SaaS Consulting",
+    summary:
+      "Strategic architecture reviews, AI workflow integration, and security/performance audits.",
+    points: [
+      "System architecture & tech-stack audit",
+      "LLM & computer vision feasibility",
+      "Security & OWASP compliance review",
+      "Actionable engineering roadmap",
+    ],
+    cta: "Book a Consultation",
+    featured: false,
+  },
+] as const;
+
+export function EngagementModels() {
+  return (
+    <section className="section" id="engagement">
+      <div className="container">
+        <SectionHeading
+          label="How We Work"
+          title="Flexible Engagement Models."
+        >
+          Choose the collaboration model that fits your stage, timeline, and
+          technical goals.
+        </SectionHeading>
+        <div className="engagement-grid">
+          {engagementModels.map((model, index) => (
+            <article
+              key={model.title}
+              className={
+                "engagement-card" + (model.featured ? " featured" : "")
+              }
+              data-reveal=""
+              style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}
+            >
+              <span className="engagement-badge">{model.badge}</span>
+              <h3>{model.title}</h3>
+              <p className="engagement-summary">{model.summary}</p>
+              <ul className="engagement-list">
+                {model.points.map(point => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <a
+                href="/contact"
+                className={
+                  "button " +
+                  (model.featured ? "button-primary" : "button-secondary")
+                }
+              >
+                {model.cta}
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+

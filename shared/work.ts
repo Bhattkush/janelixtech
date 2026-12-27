@@ -43,9 +43,9 @@ const quiz: Work = {
   website: "https://quizcraftai.base44.app/",
 };
 
-const neacres: Work = {
-  slug: "neacres",
-  title: "Neacres",
+const nearcares: Work = {
+  slug: "nearcares",
+  title: "NearCares",
   kind: "mobile",
   category: "Mobile Applications",
   status: "App showcase",
@@ -69,7 +69,7 @@ const neacres: Work = {
 
 export const products: Work[] = [
   { ...quiz, category: "AI Products" },
-  { ...neacres, category: "Industry Software" },
+  { ...nearcares, category: "Industry Software" },
 ];
 
 export const projects: Work[] = [
@@ -141,7 +141,7 @@ export const projects: Work[] = [
     ],
     stack: ["Web application", "Authentication", "Payment workflows"],
   },
-  neacres,
+  nearcares,
   {
     slug: "e-learning-platform",
     title: "E-Learning Platform",

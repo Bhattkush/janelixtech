@@ -18,7 +18,7 @@ export const pages = {
   ],
   "/products": [
     "Janelix Products",
-    "Explore our software product directory, including QuizCraft AI and Neacres.",
+    "Explore our software product directory, including QuizCraft AI and NearCares.",
   ],
   "/portfolio": [
     "Software Portfolio",
@@ -35,5 +35,9 @@ export const pages = {
   "/terms": [
     "Terms & Conditions",
     "Read the terms for using the Janelix Tech website.",
+  ],
+  "/security": [
+    "Security & Compliance",
+    "Learn how Janelix Tech protects data with encryption, zero-trust access, and privacy-first engineering.",
   ],
 } as const;
